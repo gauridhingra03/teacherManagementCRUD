@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Teacher CRUD – Elegant Dashboard</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2d3748;
+            margin-bottom: 40px;
+            font-size: 2.8rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #e2e8f0;
+        }
+
+        .container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            width: 320px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.15);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid transparent;
+        }
+
+        .box:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.25);
+            border-color: #667eea;
+        }
+
+        .box h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #2d3748;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin-top: 12px;
+            border-radius: 12px;
+            border: 2px solid #e2e8f0;
+            font-size: 16px;
+            transition: all 0.3s;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            margin-top: 20px;
+            border-radius: 12px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        #addBox button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        #addBox button:hover {
+            background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        #updateBox {
+            border-top: 6px solid #48bb78;
+        }
+
+        #updateBox button {
+            background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+            color: white;
+        }
+
+        #updateBox button:hover {
+            background: linear-gradient(135deg, #3ea76c 0%, #2f855a 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(72, 187, 120, 0.3);
+        }
+
+        #deleteBox {
+            border-top: 6px solid #f56565;
+        }
+
+        #deleteBox button {
+            background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+            color: white;
+        }
+
+        #deleteBox button:hover {
+            background: linear-gradient(135deg, #e55353 0%, #c53030 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(245, 101, 101, 0.3);
+        }
+
+        #showAll {
+            display: block;
+            margin: 30px auto 40px;
+            background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%);
+            color: white;
+            width: 200px;
+            padding: 16px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s;
+        }
+
+        #showAll:hover {
+            background: linear-gradient(135deg, #e0782c 0%, #c05621 100%);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(237, 137, 54, 0.3);
+        }
+
+        #message {
+            text-align: center;
+            font-weight: 600;
+            margin: 30px 0;
+            padding: 20px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+            color: white;
+            font-size: 18px;
+            box-shadow: 0 10px 25px rgba(66, 153, 225, 0.2);
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        table {
+            width: 90%;
+            margin: 40px auto;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        th {
+            background: linear-gradient(135deg, #4c51bf 0%, #434190 100%);
+            color: white;
+            padding: 22px;
+            font-size: 18px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        th:first-child {
+            border-top-left-radius: 20px;
+        }
+
+        th:last-child {
+            border-top-right-radius: 20px;
+        }
+
+        td {
+            padding: 20px;
+            text-align: center;
+            font-size: 16px;
+            color: #2d3748;
+            border-bottom: 2px solid #e2e8f0;
+            background: white;
+        }
+
+        tbody tr:hover td {
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            transform: scale(1.01);
+            transition: all 0.2s;
+        }
+
+        tbody tr:nth-child(even) td {
+            background: #f8fafc;
+        }
+
+        tbody tr:last-child td:first-child {
+            border-bottom-left-radius: 20px;
+        }
+
+        tbody tr:last-child td:last-child {
+            border-bottom-right-radius: 20px;
+        }
+
+        .box input::placeholder {
+            color: #a0aec0;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <h1>📚 Teacher Management Dashboard</h1>
+
+    <div class="container">
+        <!-- ADD TEACHER -->
+        <div class="box" id="addBox">
+            <h2>➕ Add Teacher</h2>
+            <input type="number" id="addId" placeholder="Teacher ID">
+            <input type="text" id="addName" placeholder="Teacher Name">
+            <input type="text" id="addSubject" placeholder="Subject">
+            <button onclick="addTeacher()">Add Teacher</button>
+        </div>
+
+        <!-- UPDATE TEACHER -->
+        <div class="box" id="updateBox">
+            <h2>✏️ Update Teacher</h2>
+            <input type="number" id="updateId" placeholder="Teacher ID">
+            <input type="text" id="updateName" placeholder="New Name">
+            <input type="text" id="updateSubject" placeholder="New Subject">
+            <button onclick="updateTeacher()">Update Teacher</button>
+        </div>
+
+        <!-- DELETE TEACHER -->
+        <div class="box" id="deleteBox">
+            <h2>🗑️ Delete Teacher</h2>
+            <input type="number" id="deleteId" placeholder="Teacher ID">
+            <button onclick="deleteTeacher()">Delete Teacher</button>
+        </div>
+    </div>
+
+    <button id="showAll" onclick="getAllTeachers()">📋 Show All Teachers</button>
+
+    <div id="message">System Ready</div>
+
+    <table id="teacherTable" style="display:none;">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Subject</th>
+        </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+</div>
+
+<script>
+    const BASE_URL = "http://localhost:8085/teacher";
+
+    function showMessage(msg) {
+        document.getElementById("message").innerText = msg;
+    }
+
+    function addTeacher() {
+        const id = document.getElementById("addId").value;
+        const name = document.getElementById("addName").value;
+        const subject = document.getElementById("addSubject").value;
+
+        fetch(BASE_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ id, name, subject })
+        })
+        .then(res => res.text())
+        .then(msg => showMessage(msg));
+    }
+
+    function updateTeacher() {
+        const id = document.getElementById("updateId").value;
+        const name = document.getElementById("updateName").value;
+        const subject = document.getElementById("updateSubject").value;
+
+        fetch(`${BASE_URL}/${id}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ id, name, subject })
+        })
+        .then(res => res.text())
+        .then(msg => showMessage(msg));
+    }
+
+    function deleteTeacher() {
+        const id = document.getElementById("deleteId").value;
+
+        fetch(`${BASE_URL}/${id}`, {
+            method: "DELETE"
+        })
+        .then(res => res.text())
+        .then(msg => showMessage(msg));
+    }
+
+    function getAllTeachers() {
+        fetch(BASE_URL)
+        .then(res => res.json())
+        .then(data => {
+            const table = document.getElementById("teacherTable");
+            const tbody = table.querySelector("tbody");
+            tbody.innerHTML = "";
+
+            data.forEach(t => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td>${t.id}</td>
+                        <td>${t.name}</td>
+                        <td>${t.subject}</td>
+                    </tr>
+                `;
+            });
+
+            table.style.display = "table";
+            showMessage(`Loaded ${data.length} teacher(s) successfully!`);
+        })
+        .catch(error => {
+            showMessage("Error loading teachers. Please check server connection.");
+        });
+    }
+</script>
+
+</body>
+</html>
