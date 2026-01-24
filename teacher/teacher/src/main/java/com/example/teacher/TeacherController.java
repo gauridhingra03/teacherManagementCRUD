@@ -12,14 +12,14 @@ public class TeacherController {
 
     private List<Teacher> teachers = new ArrayList<>();
 
-    // ✅ CREATE
+    
     @PostMapping
     public String addTeacher(@RequestBody Teacher teacher) {
         teachers.add(teacher);
         return "Teacher added successfully";
     }
 
-    // ✅ READ ALL
+    
     @GetMapping
     public List<Teacher> getAllTeachers() {
         return teachers;
@@ -40,7 +40,7 @@ public class TeacherController {
         return "Teacher Not Found";
     }
 
-    // ✅ DELETE
+    
     @DeleteMapping("/{id}")
     public String deleteTeacher(@PathVariable int id) {
 
@@ -48,3 +48,4 @@ public class TeacherController {
         return "Teacher deleted successfully";
     }
 }
+
